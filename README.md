@@ -10,7 +10,7 @@
 
 ### CIFAR-100 Skip Connection
 
-CNN의 정확도가 올랐을 때 깊이, 분류기, skip connection을 함께 바꿨다면 무엇의 효과인지 알 수 없습니다. 그래서 최종 모델에서 skip connection만 빼고, 층 구성, 파라미터 수, 초깃값, 학습 조건은 같게 두고 비교했습니다.
+깊이, 분류기, skip connection을 함께 바꾸면 CNN의 정확도가 올라도 무엇의 효과인지 알 수 없습니다. 그래서 층 구성, 파라미터 수, 초깃값, 학습 조건을 그대로 두고 최종 모델에서 skip connection만 빼서 비교했습니다.
 
 ![세 모델의 train/test loss와 accuracy. 15 epoch 동안 skip이 있는 모델의 loss가 가장 낮고 accuracy가 가장 높음](./cifar100-skip-connection/images/learning_curves.png)
 
@@ -20,8 +20,8 @@ CNN의 정확도가 올랐을 때 깊이, 분류기, skip connection을 함께 �
 | 최종 모델에서 skip 제거 | 882,308 | 53.22% |
 | **최종 모델** | **882,308** | **61.37%** |
 
-- **디버깅:** 전처리, 모델, 학습, 평가 코드의 버그 8개를 고쳤습니다. 그중 6개는 오류를 내지 않아 학습이 끝까지 진행되는 버그였습니다.
-- **모델 개선:** 다섯 차례 실험으로 처음 모델보다 파라미터를 37.9% 줄이면서 test accuracy를 39.74%에서 61.47%로 높였습니다. 비교표의 61.37%는 같은 모델을 다시 학습한 결과입니다.
+- **디버깅:** 전처리, 모델, 학습, 평가 코드의 버그 8개를 고쳤습니다. 그중 6개는 오류 없이 학습이 끝까지 진행되어 알아채기 어려운 버그였습니다.
+- **모델 개선:** 다섯 차례 실험으로 처음 모델보다 파라미터를 37.9% 줄이면서 test accuracy를 39.74%에서 61.47%로 높였습니다. 위 표의 61.37%는 같은 모델을 다시 학습한 결과입니다.
 - **비교 실험:** Skip connection을 빼면 test accuracy가 8.15%p, train accuracy가 11.52%p 낮아졌습니다.
 
 Seed 하나로 15 epoch만 학습한 결과입니다. 버그별 원인, 실험 과정, 한계는 [CIFAR-100 Skip Connection README](./cifar100-skip-connection/README.md)에 있습니다.
@@ -36,7 +36,7 @@ Google Colab의 GPU 런타임에서 실행합니다. 데이터셋은 자동으�
 | 노트북 | 내용 |
 |:---|:---|
 | [`fixed_train.ipynb`](https://colab.research.google.com/github/yukinokawa/computer-vision/blob/main/cifar100-skip-connection/fixed_train.ipynb) | 버그를 고친 SimpleCNN 학습 |
-| [`skip_train.ipynb`](https://colab.research.google.com/github/yukinokawa/computer-vision/blob/main/cifar100-skip-connection/skip_train.ipynb) | 최종 모델과 skip 제거 모델 학습 |
+| [`skip_train.ipynb`](https://colab.research.google.com/github/yukinokawa/computer-vision/blob/main/cifar100-skip-connection/skip_train.ipynb) | 최종 모델 학습, `TRAIN_WITH_SKIP = False`로 바꾸면 skip 제거 모델 학습 |
 
 ## 폴더 구조
 

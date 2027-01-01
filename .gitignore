@@ -1,0 +1,10 @@
+# 데이터와 모델 가중치
+data/
+*.pt
+
+# 학습할 때 생기는 기록
+skip_runs/
+
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

@@ -1,0 +1,322 @@
+{
+  "model": "SkipCNN_GAP",
+  "use_skip": true,
+  "experiment_name": "추가 실험: 분류기 교체",
+  "experiment_id": "classifier_gap_channels_32_64_128_default_init",
+  "started_at_kst": "2026-11-21T23:43:42.790434+09:00",
+  "completed": true,
+  "completed_epochs": 15,
+  "conv_layers": 15,
+  "linear_layers": 1,
+  "maxpool_layers": 3,
+  "gap_layers": 1,
+  "dropout_layers": 0,
+  "skip_connections": 6,
+  "parameters": 882308,
+  "trainable_parameters": 882308,
+  "feature_parameters": 869408,
+  "classifier_parameters": 12900,
+  "config": {
+    "epochs": 15,
+    "batch_size": 128,
+    "lr": 0.05,
+    "test_batch_size": 256,
+    "seed": 0,
+    "feature_channels": [
+      32,
+      64,
+      128
+    ],
+    "classifier_kind": "gap_linear",
+    "classifier_spec": [
+      "AdaptiveAvgPool2d(1)",
+      "Flatten",
+      "Linear(128,100)"
+    ],
+    "classifier_in_features": 128,
+    "classifier_hidden": null,
+    "classifier_out_features": 100,
+    "dropout_p": null,
+    "conv_weight_init": "pytorch_default",
+    "optimizer": "SGD",
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "scheduler": "StepLR",
+    "step_size": 6,
+    "gamma": 0.1,
+    "criterion": "CrossEntropyLoss"
+  },
+  "initialization": {
+    "conv2d": "PyTorch default",
+    "linear": "PyTorch default",
+    "batchnorm": "PyTorch default",
+    "custom_initialization_applied": false,
+    "checkpoint_loaded": false
+  },
+  "environment": {
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "torch_version": "2.14.1+cu130",
+    "torchvision_version": "0.29.1+cu130"
+  },
+  "metric_definition": {
+    "train": "online; train mode; augmented images; sample-weighted",
+    "test": "end of epoch; eval mode; normalized images; sample-weighted",
+    "accuracy_unit": "fraction (0 to 1)",
+    "epoch_seconds": "train + scheduler.step + test; excludes file I/O"
+  },
+  "reference_5222_model": {
+    "source": "user supplied rounded 15-epoch log",
+    "run_dir": "/content/drive/MyDrive/cv_assignment/skip_runs/20261121_221832_700205_dropout_0p2_skip_cnn",
+    "feature_channels": [
+      32,
+      64,
+      128
+    ],
+    "classifier_kind": "flatten_mlp",
+    "dropout_p": 0.2,
+    "initialization": "PyTorch default",
+    "parameters": 1419652,
+    "final_train_loss": 1.8736,
+    "final_test_loss": 1.7178,
+    "final_train_acc": 0.4783,
+    "final_test_acc": 0.5222
+  },
+  "reference_failed_kaiming": {
+    "source": "user supplied rounded 15-epoch log",
+    "run_dir": "/content/drive/MyDrive/cv_assignment/skip_runs/20261121_231001_600622_channels_48_96_192_dropout_0p2_kaiming_normal_fan_out_relu_skip_cnn",
+    "feature_channels": [
+      48,
+      96,
+      192
+    ],
+    "dropout_p": 0.2,
+    "initialization": "Conv2d Kaiming normal fan_out relu",
+    "parameters": 2766228,
+    "epochs": 15,
+    "final_train_loss": 4.6052,
+    "final_test_loss": 4.6052,
+    "final_train_acc": 0.01,
+    "final_test_acc": 0.01,
+    "status": "Learning stalled; retained as an experimental result"
+  },
+  "expected_skip_shapes": [
+    {
+      "block": "stage1.0",
+      "main": [
+        "B",
+        32,
+        32,
+        32
+      ],
+      "identity": [
+        "B",
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "block": "stage1.1",
+      "main": [
+        "B",
+        32,
+        32,
+        32
+      ],
+      "identity": [
+        "B",
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "block": "stage2.0",
+      "main": [
+        "B",
+        64,
+        16,
+        16
+      ],
+      "identity": [
+        "B",
+        64,
+        16,
+        16
+      ]
+    },
+    {
+      "block": "stage2.1",
+      "main": [
+        "B",
+        64,
+        16,
+        16
+      ],
+      "identity": [
+        "B",
+        64,
+        16,
+        16
+      ]
+    },
+    {
+      "block": "stage3.0",
+      "main": [
+        "B",
+        128,
+        8,
+        8
+      ],
+      "identity": [
+        "B",
+        128,
+        8,
+        8
+      ]
+    },
+    {
+      "block": "stage3.1",
+      "main": [
+        "B",
+        128,
+        8,
+        8
+      ],
+      "identity": [
+        "B",
+        128,
+        8,
+        8
+      ]
+    }
+  ],
+  "skip_shape_validation": "Runtime equality check before each active addition",
+  "history": {
+    "epoch": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "train_loss": [
+      3.945928009033203,
+      3.2506160648345945,
+      2.7117209375,
+      2.3661432218933105,
+      2.114968934402466,
+      1.9290501277923584,
+      1.5586464702606202,
+      1.457846632194519,
+      1.4154903118515014,
+      1.3693569509124757,
+      1.3344308139419556,
+      1.2991043872070311,
+      1.230055305519104,
+      1.2114917349243164,
+      1.2100759846115112
+    ],
+    "test_loss": [
+      3.7897347831726074,
+      3.2215743255615235,
+      2.680235190963745,
+      2.6222636474609375,
+      2.4928993587493897,
+      2.231123553085327,
+      1.5837675413131713,
+      1.5418352365493775,
+      1.520620652770996,
+      1.5283792949676513,
+      1.4903302833557128,
+      1.4637719226837158,
+      1.4185982067108154,
+      1.4145434860229493,
+      1.4113393617630006
+    ],
+    "train_acc": [
+      0.08766,
+      0.19596,
+      0.29676,
+      0.36896,
+      0.42504,
+      0.46656,
+      0.5641,
+      0.58864,
+      0.59788,
+      0.60766,
+      0.61866,
+      0.62848,
+      0.64684,
+      0.65356,
+      0.65084
+    ],
+    "test_acc": [
+      0.1272,
+      0.207,
+      0.3014,
+      0.3365,
+      0.351,
+      0.423,
+      0.5536,
+      0.5657,
+      0.5729,
+      0.5766,
+      0.5809,
+      0.5897,
+      0.6021,
+      0.6012,
+      0.6019
+    ],
+    "lr": [
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.005000000000000001,
+      0.005000000000000001,
+      0.005000000000000001,
+      0.005000000000000001,
+      0.005000000000000001,
+      0.005000000000000001,
+      0.0005000000000000001,
+      0.0005000000000000001,
+      0.0005000000000000001
+    ],
+    "epoch_seconds": [
+      30.126779099000004,
+      28.270521826999982,
+      28.455021554999973,
+      27.55157056799999,
+      27.287155179000024,
+      28.234114917,
+      28.57271898700003,
+      28.384302606999995,
+      26.81547926600001,
+      28.271733789999985,
+      28.27038089200005,
+      28.474311782999962,
+      27.327938002999986,
+      27.011737607999976,
+      28.810611860999984
+    ]
+  },
+  "final_test_acc": 0.6019,
+  "best_test_acc": 0.6021,
+  "best_epoch": 13,
+  "total_epoch_seconds": 421.8643779419999,
+  "finished_at_kst": "2026-11-21T23:50:45.031231+09:00"
+}

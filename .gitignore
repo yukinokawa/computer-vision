@@ -8,3 +8,6 @@ skip_runs/
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
+
+# C++ 빌드 결과
+build/

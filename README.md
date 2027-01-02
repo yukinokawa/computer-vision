@@ -1,12 +1,27 @@
 # Computer Vision
 
-이미지 분류 모델의 학습 코드를 디버깅하고, skip connection의 효과를 실험으로 확인한 PyTorch 프로젝트입니다.
+흔들린 사진을 복원하는 C++ 프로젝트와 이미지 분류 모델을 개선한 PyTorch 프로젝트를 모았습니다.
 
 | 프로젝트 | 내용 | 핵심 개념 | 시기 |
 |:---|:---|:---|:---|
+| [Fast Motion Deblurring](./fast-motion-deblurring) | 흐린 영상 한 장에서 blur kernel을 추정하고 영상을 복원하는 논문 구현 | blind deconvolution, coarse-to-fine, CG, FFT | 2026년 4월~6월 |
 | [CIFAR-100 Skip Connection](./cifar100-skip-connection) | 파라미터 수가 같은 두 CNN으로 skip connection의 효과 비교 | residual block, pre-activation, GAP | 2026년 11월 |
 
 ## 프로젝트 소개
+
+### Fast Motion Deblurring
+
+Cho와 Lee의 논문 Fast Motion Deblurring(2009)의 핵심 알고리즘을 C++와 OpenCV로 구현했습니다. 흐린 영상 한 장에서 흔들린 궤적인 blur kernel을 추정하고, 그 커널로 영상을 복원합니다.
+
+| 흐린 영상 | 추정한 커널 | 복원 결과 |
+|:---:|:---:|:---:|
+| <img src="./fast-motion-deblurring/images/rocket-blurred.png" width="340" alt="대각선으로 흔들려 철탑과 로켓이 번진 발사대 사진"> | <img src="./fast-motion-deblurring/images/rocket-kernel.png" width="130" alt="왼쪽 위에서 오른쪽 아래로 이어지는 대각선 커널"> | <img src="./fast-motion-deblurring/images/rocket-restored.png" width="340" alt="철탑의 구조와 로켓의 윤곽이 다시 보이는 복원 결과. 하늘에 옅은 줄무늬가 있음"> |
+
+- **커널 추정:** 45° 방향의 커널로 흐리게 만든 사진 4장에서 커널의 방향을 44.0°~48.3°로 추정했습니다.
+- **복원:** 정규화 강도를 기본값 0.1에서 0.7로 높이자 네 장의 평균 PSNR이 21.62 dB에서 25.51 dB로 올랐습니다. 흐린 영상의 평균은 25.05 dB입니다.
+- **한계:** 정답 커널로 복원해도 줄무늬가 남았고, 주된 원인이 영상 경계의 처리 방식에 있음을 확인했습니다.
+
+동작 원리, 결과 분석, 실행 방법은 [Fast Motion Deblurring README](./fast-motion-deblurring/README.md)에 있습니다.
 
 ### CIFAR-100 Skip Connection
 
@@ -28,6 +43,19 @@ Seed 하나로 15 epoch만 학습한 결과입니다. 버그별 원인, 실험 �
 
 ## 실행 방법
 
+### Fast Motion Deblurring
+
+CMake와 OpenCV를 설치한 뒤 빌드합니다. 설치 명령과 조작 방법은 [프로젝트 README](./fast-motion-deblurring/README.md#실행-방법)에 있습니다.
+
+```bash
+cd fast-motion-deblurring
+cmake -B build
+cmake --build build
+./build/deblur samples/rocket.png
+```
+
+### CIFAR-100 Skip Connection
+
 Google Colab의 GPU 런타임에서 실행합니다. 데이터셋은 자동으로 내려받습니다.
 
 1. 아래 링크로 노트북을 열고 런타임 유형을 GPU로 바꿉니다.
@@ -42,6 +70,11 @@ Google Colab의 GPU 런타임에서 실행합니다. 데이터셋은 자동으�
 
 ```text
 computer-vision/
+├── fast-motion-deblurring/
+│   ├── CMakeLists.txt
+│   ├── src/                 # 알고리즘과 GUI
+│   ├── samples/             # 실험에 쓴 선명한 사진
+│   └── images/              # 실험 결과와 프로그램 화면
 └── cifar100-skip-connection/
     ├── fixed_train.ipynb    # 버그를 고친 SimpleCNN
     ├── skip_train.ipynb     # 최종 모델과 skip 제거 모델

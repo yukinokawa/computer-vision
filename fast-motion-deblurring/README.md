@@ -198,4 +198,3 @@ fast-motion-deblurring/
 
 - S. Cho and S. Lee, "Fast Motion Deblurring", ACM Transactions on Graphics 28(5), 2009
 - Q. Shan, J. Jia, and A. Agarwala, "High-quality Motion Deblurring from a Single Image", ACM Transactions on Graphics 27(3), 2008
-- `samples/`의 사진은 [scikit-image](https://scikit-image.org/docs/stable/api/skimage.data.html)에 포함된 공개 사진입니다. Coffee(Rachel Michetti), Cat(Stefan van der Walt), Cameraman(Lav Varshney)은 CC0이고, Rocket(SpaceX)은 public domain입니다.

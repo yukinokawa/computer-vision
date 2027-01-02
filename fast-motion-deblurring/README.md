@@ -154,7 +154,7 @@ cmake --build build
 ./build/deblur samples/rocket.png
 ```
 
-macOS에서는 경로 없이 실행하면 파일 선택 창이 열립니다. Ubuntu 24.04에서 OpenCV 4.6.0과 5.1.0으로 빌드하고 실행했습니다. 개발은 macOS와 Xcode, OpenCV 4.13.0에서 했습니다.
+macOS에서는 경로 없이 실행하면 파일 선택 창이 열립니다. Ubuntu 24.04에서 OpenCV 4.6.0과 5.1.0으로 빌드하고 실행했습니다. 개발은 macOS와 Xcode, OpenCV 4.13.0에서 진행했습니다.
 
 ![커피잔 사진, 추정한 대각선 커널, 복원 결과와 파라미터 슬라이더 6개가 있는 프로그램 화면](./images/gui.png)
 

@@ -1,6 +1,6 @@
 # Computer Vision
 
-흔들린 사진을 복원하는 C++ 프로젝트와 이미지 분류 모델을 개선한 PyTorch 프로젝트를 모았습니다.
+영상처리 논문을 C++로 구현한 프로젝트와 이미지 분류 모델을 PyTorch로 개선한 프로젝트입니다. 두 프로젝트 모두 결과를 수치로 비교하고, 잘 되지 않은 부분과 그 원인까지 정리했습니다.
 
 | 프로젝트 | 내용 | 핵심 개념 | 시기 |
 |:---|:---|:---|:---|
@@ -17,8 +17,10 @@ Cho와 Lee의 논문 Fast Motion Deblurring(2009)의 핵심 알고리즘을 C++�
 |:---:|:---:|:---:|
 | <img src="./fast-motion-deblurring/images/rocket-blurred.png" width="340" alt="대각선으로 흔들려 철탑과 로켓이 번진 발사대 사진"> | <img src="./fast-motion-deblurring/images/rocket-kernel.png" width="130" alt="왼쪽 위에서 오른쪽 아래로 이어지는 대각선 커널"> | <img src="./fast-motion-deblurring/images/rocket-restored.png" width="340" alt="철탑의 구조와 로켓의 윤곽이 다시 보이는 복원 결과. 하늘에 옅은 줄무늬가 있음"> |
 
+선명한 사진을 일부러 흐리게 만든 뒤, 흐린 영상만 보고 복원한 결과입니다.
+
 - **커널 추정:** 45° 방향의 커널로 흐리게 만든 사진 4장에서 커널의 방향을 44.0°~48.3°로 추정했습니다. 다른 방향으로 바꾼 실험에서도 24번 중 23번은 오차가 10° 이내였습니다.
-- **복원:** 정규화 강도를 기본값 0.1에서 0.7로 높이자 네 장의 평균 PSNR이 21.62 dB에서 25.51 dB로 올랐습니다. 흐린 영상의 평균은 25.05 dB입니다.
+- **복원:** 노이즈를 누르는 정규화 강도를 0.1에서 0.7로 높이자 45° 실험의 평균 PSNR(높을수록 정답에 가까움)이 21.62 dB에서 25.51 dB로 올랐습니다. 복원하기 전의 흐린 영상은 25.05 dB입니다.
 - **한계:** 방향을 맞혀도 복원이 항상 좋아지지는 않습니다. 다른 방향의 실험에서 흐린 영상보다 PSNR이 높아진 것은 24번 중 11번입니다.
 
 동작 원리, 결과 분석, 실행 방법은 [Fast Motion Deblurring README](./fast-motion-deblurring/README.md)에 있습니다.
@@ -39,7 +41,7 @@ Cho와 Lee의 논문 Fast Motion Deblurring(2009)의 핵심 알고리즘을 C++�
 - **모델 개선:** 다섯 차례 실험으로 처음 모델보다 파라미터를 37.9% 줄이면서 test accuracy를 39.74%에서 61.47%로 높였습니다. 위 표의 61.37%는 같은 모델을 다시 학습한 결과입니다.
 - **비교 실험:** Skip connection을 빼면 test accuracy가 8.15%p, train accuracy가 11.52%p 낮아졌습니다.
 
-Seed 하나로 15 epoch만 학습한 결과입니다. 버그별 원인, 실험 과정, 한계는 [CIFAR-100 Skip Connection README](./cifar100-skip-connection/README.md)에 있습니다.
+Seed 하나로 15 epoch만 학습했고, validation set 없이 test accuracy를 보고 구조를 골랐습니다. 그래서 최종 정확도는 실제 성능보다 높게 나왔을 수 있습니다. 버그별 원인, 실험 과정, 한계는 [CIFAR-100 Skip Connection README](./cifar100-skip-connection/README.md)에 있습니다.
 
 ## 실행 방법
 
@@ -48,7 +50,8 @@ Seed 하나로 15 epoch만 학습한 결과입니다. 버그별 원인, 실험 �
 CMake와 OpenCV를 설치한 뒤 빌드합니다. 설치 명령과 조작 방법은 [프로젝트 README](./fast-motion-deblurring/README.md#실행-방법)에 있습니다.
 
 ```bash
-cd fast-motion-deblurring
+git clone https://github.com/yukinokawa/computer-vision.git
+cd computer-vision/fast-motion-deblurring
 cmake -B build
 cmake --build build
 ./build/deblur samples/rocket.png

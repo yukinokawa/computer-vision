@@ -388,12 +388,12 @@ static Mat deconv(const Mat& B, const Mat& K, const DeblurParams& params) {
     PSFtoOTF(K, F_K, dftSize); // PSF를 패딩, shift 후 DFT한 결과 OTF
 
     // 미분 필터
-    Mat D0 = (Mat_<float>(1, 1) << 1.0f); // 원본
-    Mat Dx = (Mat_<float>(1, 2) << -1.0f, 1.0f); // 그래디언트
-    Mat Dy = (Mat_<float>(2, 1) << -1.0f, 1.0f);
-    Mat Dxx = (Mat_<float>(1, 3) << 1.0f, -2.0f, 1.0f); // 이계도함수
-    Mat Dyy = (Mat_<float>(3, 1) << 1.0f, -2.0f, 1.0f);
-    Mat Dxy = (Mat_<float>(2, 2) << 1.0f, -1.0f, -1.0f, 1.0f);
+    Mat D0 = Mat_<float>({1, 1}, {1.0f}); // 원본
+    Mat Dx = Mat_<float>({1, 2}, {-1.0f, 1.0f}); // 그래디언트
+    Mat Dy = Mat_<float>({2, 1}, {-1.0f, 1.0f});
+    Mat Dxx = Mat_<float>({1, 3}, {1.0f, -2.0f, 1.0f}); // 이계도함수
+    Mat Dyy = Mat_<float>({3, 1}, {1.0f, -2.0f, 1.0f});
+    Mat Dxy = Mat_<float>({2, 2}, {1.0f, -1.0f, -1.0f, 1.0f});
 
     // 미분필터와 가중치 구조체
     struct components { Mat D; float w; };
